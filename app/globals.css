@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-paper text-ink;font-family:'IBM Plex Sans',sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font-family:Archivo,sans-serif}
+@layer components{
+.inp{@apply w-full min-w-0 border-b-2 border-rule bg-white px-2 py-2 outline-none focus:border-ink}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-4 py-2 font-medium text-white disabled:opacity-40}
+.sheet{@apply overflow-x-auto border-t-4 border-ink bg-white}
+.tbl{@apply w-full min-w-[540px] text-sm}
+.tbl th{@apply border-b-2 border-ink p-2 text-left font-semibold}
+.tbl td{@apply border-b border-rule p-2}
+.tbl .num{@apply border-l border-rule text-right}
+.total td{border-bottom:4px double #132a3a;font-weight:600}
+}
