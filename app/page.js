@@ -41,9 +41,8 @@ export default function Page() {
   async function auth(e) {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(e.currentTarget));
-    const up = e.nativeEvent.submitter.value === 'up';
-    const { data: d, error } = await db.auth[up ? 'signUp' : 'signInWithPassword'](v);
-    setMsg(error?.message || (up && !d.session ? 'Onay bağlantısı e-postanıza gönderildi.' : ''));
+    const { error } = await db.auth.signInWithPassword(v);
+    setMsg(error?.message || '');
   }
   if (!user) return (
     <main className="grid min-h-screen bg-ink lg:grid-cols-2">
@@ -56,7 +55,7 @@ export default function Page() {
         {!ayarli && <p role="alert" className="text-alacak">Supabase ayarları eksik. Ortam değişkenlerini ekleyip yeniden dağıtın.</p>}
         <input className="inp" name="email" type="email" placeholder="E-posta" required />
         <input className="inp" name="password" type="password" placeholder="Parola" minLength={6} required />
-        <button className="btn" value="in">Giriş yap</button><button className="underline" value="up">Hesap aç</button>
+        <button className="btn">Giriş yap</button>
         <p role="status" className="text-alacak">{msg}</p>
       </form>
     </main>
