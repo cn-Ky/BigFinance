@@ -1,1 +1,1 @@
-module.exports={content:['./app/**/*.js','./components/**/*.js'],theme:{extend:{colors:{ink:'#132a3a',paper:'#eef2f0',rule:'#c5d3ce',borc:'#17694f',alacak:'#a23b32',tab:'#e3b448'}}}}
+module.exports={content:['./app/**/*.js','./components/**/*.js'],theme:{extend:{colors:{ink:'#1d1a3d',paper:'#f3f4fa',rule:'#d8dbec',borc:'#0f7a68',alacak:'#b4305a',tab:'#c9f27b',cobalt:'#3d48d6'}}}}

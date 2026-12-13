@@ -1,14 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap');
 @tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-paper text-ink;font-family:'IBM Plex Sans',sans-serif;font-variant-numeric:tabular-nums}
-h1,h2{font-family:Archivo,sans-serif}
+body{@apply bg-paper text-ink;font-family:'Source Sans 3',sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif}
+:focus-visible{outline:3px solid #3d48d6;outline-offset:2px}
 @layer components{
-.inp{@apply w-full min-w-0 border-b-2 border-rule bg-white px-2 py-2 outline-none focus:border-ink}
-.btn{@apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-4 py-2 font-medium text-white disabled:opacity-40}
-.sheet{@apply overflow-x-auto border-t-4 border-ink bg-white}
+.inp{@apply w-full min-w-0 rounded-md border border-rule bg-white px-3 py-2 focus:border-cobalt}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-5 py-2 font-semibold text-white disabled:opacity-40}
+.sheet{@apply overflow-x-auto rounded-xl border border-rule bg-white}
 .tbl{@apply w-full min-w-[540px] text-sm}
-.tbl th{@apply border-b-2 border-ink p-2 text-left font-semibold}
-.tbl td{@apply border-b border-rule p-2}
-.tbl .num{@apply border-l border-rule text-right}
-.total td{border-bottom:4px double #132a3a;font-weight:600}
+.tbl th{@apply bg-ink p-3 text-left font-semibold text-white}
+.tbl td{@apply border-b border-rule p-3}
+.tbl .num{@apply text-right}
+.total td{border-bottom:4px double #1d1a3d;font-weight:600}
 }
