@@ -10,9 +10,16 @@ import Tools from '../components/Tools';
 import Overview from '../components/Overview';
 import Cari from '../components/Cari';
 import Statements from '../components/Statements';
+import Ratios from '../components/Ratios';
+import Accounts from '../components/Accounts';
+import Calculators from '../components/Calculators';
+import Agenda from '../components/Agenda';
+import Ticker from '../components/Ticker';
+import Footer from '../components/Footer';
+import { faCalendarCheck, faChartLine, faListOl, faCalculator, faPrint } from '@fortawesome/free-solid-svg-icons';
 import Depreciation from '../components/Depreciation';
 
-const MENU = [['ozet','Genel bakış',faGauge],['cari','Cari ve fatura',faFileInvoice],['yevmiye','Yevmiye defteri',faBook],['buyuk','Büyük defter',faBookOpen],['mizan','Mizan',faScaleBalanced],['tablo','Mali tablolar',faChartPie],['klasor','Klasörler',faFolderTree],['arac','Kur ve hesaplama',faRightLeft]];
+const MENU = [['ozet','Genel bakış',faGauge],['cari','Cari ve fatura',faFileInvoice],['yevmiye','Yevmiye defteri',faBook],['buyuk','Büyük defter',faBookOpen],['mizan','Mizan',faScaleBalanced],['tablo','Mali tablolar',faChartPie],['ajanda','Ajanda',faCalendarCheck],['analiz','Finansal analiz',faChartLine],['plan','Hesap planı',faListOl],['hesap','Hesaplayıcılar',faCalculator],['klasor','Klasörler',faFolderTree],['arac','Döviz ve kredi',faRightLeft]];
 const BOS = { entries: [], folders: [], cariler: [], faturalar: [] };
 
 export default function Page() {
@@ -57,6 +64,7 @@ export default function Page() {
         <input className="inp" name="password" type="password" placeholder="Parola" minLength={6} required />
         <button className="btn">Giriş yap</button>
         <p role="status" className="text-alacak">{msg}</p>
+        <Footer />
       </form>
     </main>
   );
@@ -66,7 +74,7 @@ export default function Page() {
   const set = k => e => setF({ ...f, [k]: e.target.value });
   return (
     <div className="min-h-screen lg:flex">
-      <aside className="bg-ink text-white lg:w-64 lg:shrink-0">
+      <aside className="bg-ink text-white print:hidden lg:w-64 lg:shrink-0">
         <div className="flex items-center justify-between p-5">
           <h1 className="text-2xl font-extrabold text-tab">BigFinance</h1>
           <button className="lg:hidden" aria-label="Menü" aria-expanded={menu} onClick={() => setMenu(!menu)}><I icon={faBars} size="lg" /></button>
@@ -77,7 +85,11 @@ export default function Page() {
         </nav>
       </aside>
       <main className="min-w-0 flex-1 space-y-5 p-4 lg:p-8">
-        <h2 className="text-3xl font-extrabold">{MENU.find(m => m[0] === view)[1]}</h2>
+        <Ticker />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-3xl font-extrabold">{MENU.find(m => m[0] === view)[1]}</h2>
+          <button className="btn print:hidden" onClick={() => window.print()}><I icon={faPrint} />Yazdır / PDF</button>
+        </div>
         {['yevmiye','buyuk','mizan','tablo'].includes(view) && (
           <div className="flex flex-wrap items-end gap-2">
             <select aria-label="Klasör" className="inp !w-auto" value={f.folder} onChange={set('folder')}><option value="">Tüm klasörler</option>{data.folders.map(x => <option key={x.id} value={x.id}>{x.ad}</option>)}</select>
@@ -94,7 +106,12 @@ export default function Page() {
         {view === 'mizan' && <Trial entries={shown} />}
         {view === 'tablo' && <Statements period={shown} all={inFolder} />}
         {view === 'klasor' && <Folders folders={data.folders} entries={data.entries} reload={load} open={id => { setF({ ...f, folder: id }); setView('yevmiye'); }} />}
+        {view === 'ajanda' && <Agenda />}
+        {view === 'analiz' && <Ratios entries={data.entries} />}
+        {view === 'plan' && <Accounts entries={data.entries} />}
+        {view === 'hesap' && <Calculators />}
         {view === 'arac' && <><Tools /><Depreciation /></>}
+        <Footer />
       </main>
     </div>
   );

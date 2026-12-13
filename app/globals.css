@@ -13,3 +13,8 @@ h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif}
 .tbl .num{@apply text-right}
 .total td{border-bottom:4px double #1d1a3d;font-weight:600}
 }
+aside{background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
+@media(min-width:1024px){aside{position:sticky;top:0;height:100vh;overflow-y:auto}}
+.sheet{box-shadow:0 2px 0 #d3dfda}
+.tbl tbody tr:hover td{background:#fff7e3}
+@media print{body{background:#fff}.sheet{overflow:visible;box-shadow:none}form{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

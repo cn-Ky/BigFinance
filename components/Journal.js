@@ -7,6 +7,11 @@ import { db, tl, kurus, HESAPLAR } from '../lib/supabase';
 const bos = () => ({ hesap: '', borc: '', alacak: '' });
 const bugun = () => new Date().toLocaleDateString('sv-SE');
 
+const SABLON = {
+  'Kira ödemesi': ['770', '102'], 'Peşin mal satışı (KDV hariç)': ['100', '600'], 'Bankaya nakit yatırma': ['102', '100'],
+  'Maaş tahakkuku': ['770', '335'], 'Maaş ödemesi': ['335', '102'], 'Sermaye girişi': ['102', '500'], 'Demirbaş alımı (KDV hariç)': ['255', '102'],
+};
+
 export default function Journal({ entries, folder, reload }) {
   const [tarih, setTarih] = useState(bugun);
   const [aciklama, setAciklama] = useState('');
@@ -36,6 +41,10 @@ export default function Journal({ entries, folder, reload }) {
         <input aria-label="Tarih" type="date" className="inp" value={tarih} onChange={e => setTarih(e.target.value)} />
         <input className="inp" placeholder="Fiş açıklaması" value={aciklama} onChange={e => setAciklama(e.target.value)} />
       </div>
+      <select aria-label="Hazır fiş şablonu" className="inp" value="" onChange={e => { const [b, a] = SABLON[e.target.value]; setAciklama(e.target.value); setRows([{ ...bos(), hesap: b }, { ...bos(), hesap: a }]); }}>
+        <option value="" disabled>Hazır şablondan doldur</option>
+        {Object.keys(SABLON).map(k => <option key={k}>{k}</option>)}
+      </select>
       {rows.map((r, i) => (
         <div key={i} className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_9rem_9rem]">
           <select aria-label="Hesap" className="inp col-span-2 sm:col-span-1" value={r.hesap} onChange={e => set(i, 'hesap', e.target.value)}>
